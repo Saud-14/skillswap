@@ -1,0 +1,6 @@
+<% if matches.any? %>
+<table><tr><th>Skill</th><th>Tutor</th><th>Learner</th><th>Status</th><th>Since</th><th></th></tr>
+<% matches.each do |m| %>
+  <tr><td><%= m.skill.name %></td><td><%= m.tutor.name %></td><td><%= m.learner.name %></td><td><%= status_badge m.status %></td><td><%= m.created_at.strftime("%d %b") %></td><td><%= link_to "Open", match_path(m) %></td></tr>
+<% end %></table>
+<% else %><p class="card muted">No matches yet.</p><% end %>

@@ -1,0 +1,22 @@
+<h1>Find a tutor</h1>
+<div class="card">
+  <strong><%= @help_request.user.name %></strong> needs help with <strong><%= @help_request.skill.name %></strong>
+  <p class="muted"><%= @help_request.description %></p>
+</div>
+<%= render "shared/errors", object: @match %>
+<h2>Suggested tutors (same skill)</h2>
+<% if @suggested.any? %>
+  <div class="grid"><% @suggested.each do |o| %>
+    <div class="card"><strong><%= o.user.name %></strong> <span class="badge"><%= o.level %></span>
+      <p class="muted"><%= truncate(o.description, length: 100) %></p>
+      <p class="hint"><%= o.availability.presence || "No availability given" %> · <%= o.matches.where(status: "active").count %> active matches</p>
+      <%= form_with model: Match.new, url: matches_path do |f| %>
+        <%= f.hidden_field :help_request_id, value: @help_request.id %><%= f.hidden_field :offer_id, value: o.id %>
+        <div class="field"><%= f.text_field :note, placeholder: "Note for both students (optional)" %></div>
+        <%= f.submit "Match with #{o.user.name}", class: "btn btn-small" %>
+      <% end %>
+    </div>
+  <% end %></div>
+<% else %>
+  <p class="card muted">No student offers <%= @help_request.skill.name %> yet. The request stays open until someone does.</p>
+<% end %>

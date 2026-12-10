@@ -1,0 +1,3 @@
+<h1><%= current_user.admin? ? "All matches" : "My matches" %></h1>
+<p class="sub">A match pairs a student who needs help with a peer tutor.</p>
+<%= render "table", matches: @matches %>
