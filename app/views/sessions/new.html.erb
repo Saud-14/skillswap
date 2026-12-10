@@ -1,0 +1,10 @@
+<div class="auth card">
+  <h1>Log in to SkillSwap</h1>
+  <p class="sub">Learn from your peers. Teach what you know.</p>
+  <%= form_with url: login_path, class: "stack" do |f| %>
+    <div class="field"><%= f.label :email %><%= f.email_field :email, required: true, autofocus: true %></div>
+    <div class="field"><%= f.label :password %><%= f.password_field :password, required: true %></div>
+    <%= f.submit "Log in", class: "btn" %>
+  <% end %>
+  <p class="muted">New here? <%= link_to "Create a student account", signup_path %></p>
+</div>
