@@ -1,0 +1,6 @@
+<%= form_with model: help_request, class: "stack card" do |f| %>
+  <%= render "shared/errors", object: help_request %>
+  <div class="field"><%= f.label :skill_id, "I need help with" %><%= f.collection_select :skill_id, Skill.alphabetical, :id, :name, { prompt: "Choose a skill", selected: help_request.skill_id || params[:skill_id] } %></div>
+  <div class="field"><%= f.label :description, "Describe what you need" %><%= f.text_area :description, required: true, placeholder: "e.g. I struggle with recursion before the midterm" %></div>
+  <%= f.submit class: "btn" %> <%= link_to "Cancel", help_requests_path, class: "btn btn-ghost" %>
+<% end %>
