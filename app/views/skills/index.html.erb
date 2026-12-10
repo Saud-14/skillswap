@@ -1,0 +1,7 @@
+<div class="head-row"><div><h1>Skills</h1><p class="sub">The list of skills students can offer and request.</p></div>
+<% if current_user.admin? %><%= link_to "Add skill", new_skill_path, class: "btn" %><% end %></div>
+<table><tr><th>Skill</th><th>Category</th><th>Offers</th><th></th></tr>
+<% @skills.each do |s| %>
+  <tr><td><%= link_to s.name, offers_path(skill_id: s.id) %></td><td><%= s.category %></td><td><%= s.offers_count %></td>
+  <td class="actions"><% if current_user.admin? %><%= link_to "Edit", edit_skill_path(s), class: "btn btn-small btn-ghost" %><%= button_to "Remove", skill_path(s), method: :delete, class: "btn btn-small btn-danger", form: { data: { turbo_confirm: "Remove #{s.name}?" } } %><% end %></td></tr>
+<% end %></table>
