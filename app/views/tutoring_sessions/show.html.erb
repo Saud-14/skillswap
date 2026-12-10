@@ -1,0 +1,23 @@
+<% s = @tutoring_session %>
+<div class="card">
+  <h1><%= @match.skill.name %> session <%= status_badge s.status %></h1>
+  <p><strong>When:</strong> <%= when_label s.scheduled_at %> · <strong>Length:</strong> <%= s.duration_minutes %> min · <strong>Where:</strong> <%= s.location %></p>
+  <p><strong>Tutor:</strong> <%= @match.tutor.name %> · <strong>Learner:</strong> <%= @match.learner.name %></p>
+  <% if s.status == "scheduled" %>
+    <div class="actions">
+      <% if current_user.admin? || @match.tutor == current_user %><%= button_to "Mark as completed", complete_tutoring_session_path(s), method: :patch, class: "btn" %><% end %>
+      <%= button_to "Cancel session", cancel_tutoring_session_path(s), method: :patch, class: "btn btn-ghost", form: { data: { turbo_confirm: "Cancel this session?" } } %>
+    </div>
+  <% end %>
+</div>
+<h2>Learner feedback</h2>
+<% if s.rating.present? %>
+  <div class="card"><%= stars s.rating %><% if s.feedback.present? %><p><%= s.feedback %></p><% end %></div>
+<% elsif s.rateable? && @match.learner == current_user %>
+  <%= form_with model: s, url: rate_tutoring_session_path(s), method: :patch, class: "stack card" do |f| %>
+    <div class="field"><%= f.label :rating, "How was the session? (1 = poor, 5 = excellent)" %><%= f.select :rating, (1..5).to_a.reverse %></div>
+    <div class="field"><%= f.label :feedback, "Comments (optional)" %><%= f.text_area :feedback %></div>
+    <%= f.submit "Submit rating", class: "btn" %>
+  <% end %>
+<% else %><p class="card muted"><%= s.status == "completed" ? "The learner has not rated this session yet." : "The learner can rate the session after it is completed." %></p><% end %>
+<p><%= link_to "Back to match", match_path(@match) %></p>
