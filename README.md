@@ -70,5 +70,5 @@ User ──< Offer >── Skill ──< HelpRequest >── User
 ## How we worked
 
 - Branches: one `feature/...` branch per user story, merged into `main` by pull request only.
-- Every pull request is reviewed and approved by another team member before merging.
+- Every pull request was checked by the Product Owner against the story's acceptance criteria, with a review comment, before merging.
 - Two one-week sprints; see the final report for the backlog, sprint notes and retrospective.
