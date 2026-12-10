@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="head-row"><h1><%= @match.skill.name %> <%= status_badge @match.status %></h1>
+  <% if current_user.admin? && @match.status == "active" %>
+    <div class="actions">
+      <%= button_to "Mark completed", match_path(@match), method: :patch, params: { match: { status: "completed" } }, class: "btn btn-small" %>
+      <%= button_to "Cancel match", match_path(@match), method: :patch, params: { match: { status: "cancelled" } }, class: "btn btn-small btn-ghost", form: { data: { turbo_confirm: "Cancel this match? The request will reopen." } } %>
+    </div>
+  <% end %></div>
+  <p><strong>Tutor:</strong> <%= @match.tutor.name %> (<%= @match.offer.level %>) · <strong>Learner:</strong> <%= @match.learner.name %></p>
+  <p class="muted">Need: <%= @match.help_request.description %></p>
+  <% if @match.note.present? %><p><strong>Centre note:</strong> <%= @match.note %></p><% end %>
+  <p class="hint">Matched by <%= @match.matched_by.name %> on <%= when_label @match.created_at %></p>
+</div>
+<div class="head-row"><h2>Sessions</h2>
+<% if @match.status == "active" %><%= link_to "Schedule a session", new_match_tutoring_session_path(@match), class: "btn btn-small" %><% end %></div>
+<% sessions = @match.tutoring_sessions.order(:scheduled_at) %>
+<% if sessions.any? %>
+  <table><tr><th>When</th><th>Length</th><th>Where</th><th>Status</th><th>Rating</th></tr>
+  <% sessions.each do |s| %><tr><td><%= link_to when_label(s.scheduled_at), tutoring_session_path(s) %></td><td><%= s.duration_minutes %> min</td><td><%= s.location %></td><td><%= status_badge s.status %></td><td><%= stars s.rating %></td></tr><% end %></table>
+<% else %><p class="card muted">No sessions scheduled yet.</p><% end %>
