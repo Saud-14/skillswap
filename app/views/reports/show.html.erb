@@ -1,0 +1,17 @@
+<h1>Completed sessions report</h1>
+<p class="sub">For the peer learning centre.</p>
+<div class="stats">
+  <div class="card stat"><b><%= @total_sessions %></b><span>Completed sessions</span></div>
+  <div class="card stat"><b><%= @total_hours %></b><span>Hours of peer teaching</span></div>
+  <div class="card stat"><b><%= @average_rating || "–" %></b><span>Average rating (out of 5)</span></div>
+  <div class="card stat"><b><%= @unmatched %></b><span>Requests still unmatched</span></div>
+</div>
+<h2>By tutor</h2>
+<% if @by_tutor.any? %>
+<table><tr><th>Tutor</th><th>Sessions</th><th>Hours</th><th>Average rating</th></tr>
+<% @by_tutor.each do |name, count, minutes, avg| %><tr><td><%= name %></td><td><%= count %></td><td><%= (minutes.to_i / 60.0).round(1) %></td><td><%= avg ? avg.to_f.round(2) : "–" %></td></tr><% end %></table>
+<% else %><p class="card muted">No completed sessions yet.</p><% end %>
+<h2>By skill</h2>
+<% if @by_skill.any? %>
+<table><tr><th>Skill</th><th>Completed sessions</th></tr><% @by_skill.each do |name, count| %><tr><td><%= name %></td><td><%= count %></td></tr><% end %></table>
+<% end %>
