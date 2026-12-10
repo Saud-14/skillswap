@@ -1,0 +1,6 @@
+<%= form_with model: skill, class: "stack card" do |f| %>
+  <%= render "shared/errors", object: skill %>
+  <div class="field"><%= f.label :name %><%= f.text_field :name, required: true %></div>
+  <div class="field"><%= f.label :category %><%= f.select :category, Skill::CATEGORIES %></div>
+  <%= f.submit class: "btn" %> <%= link_to "Cancel", skills_path, class: "btn btn-ghost" %>
+<% end %>
