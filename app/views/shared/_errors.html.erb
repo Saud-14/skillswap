@@ -1,0 +1,6 @@
+<% if object.errors.any? %>
+  <div class="errors">
+    <strong>Please fix <%= pluralize(object.errors.count, "problem") %>:</strong>
+    <ul><% object.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul>
+  </div>
+<% end %>
