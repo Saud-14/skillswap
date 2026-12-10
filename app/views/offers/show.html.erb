@@ -1,0 +1,14 @@
+<div class="card">
+  <h1><%= @offer.skill.name %> <span class="badge"><%= @offer.level %></span></h1>
+  <p class="sub">Offered by <%= @offer.user.name %><%= " · Available: #{@offer.availability}" if @offer.availability.present? %></p>
+  <p><%= simple_format @offer.description %></p>
+  <div class="actions">
+    <% if @offer.user == current_user || current_user.admin? %>
+      <%= link_to "Edit", edit_offer_path(@offer), class: "btn btn-ghost" %>
+      <%= button_to "Delete", offer_path(@offer), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Delete this offer?" } } %>
+    <% elsif !current_user.admin? %>
+      <%= link_to "Ask for help with #{@offer.skill.name}", new_help_request_path(skill_id: @offer.skill_id), class: "btn" %>
+    <% end %>
+    <%= link_to "Back", offers_path %>
+  </div>
+</div>

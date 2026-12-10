@@ -1,0 +1,12 @@
+<div class="head-row"><div><h1>Browse skills on offer</h1><p class="sub">Students who can teach something.</p></div><%= link_to "Offer a skill", new_offer_path, class: "btn" %></div>
+<%= form_with url: offers_path, method: :get, class: "actions card" do |f| %>
+  <%= f.select :skill_id, options_from_collection_for_select(@skills, :id, :name, params[:skill_id]), { include_blank: "All skills" }, style: "max-width:260px" %>
+  <%= f.submit "Filter", class: "btn btn-ghost", name: nil %>
+<% end %>
+<% if @offers.any? %>
+  <div class="grid"><% @offers.each do |o| %>
+    <div class="card"><strong><%= link_to o.skill.name, o %></strong> <span class="badge"><%= o.level %></span>
+      <p class="muted"><%= truncate(o.description, length: 110) %></p>
+      <div class="hint">By <%= o.user.name %><%= " · #{o.availability}" if o.availability.present? %></div></div>
+  <% end %></div>
+<% else %><p class="card muted">No offers for this skill yet.</p><% end %>

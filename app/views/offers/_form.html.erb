@@ -1,0 +1,9 @@
+<%= form_with model: offer, class: "stack card" do |f| %>
+  <%= render "shared/errors", object: offer %>
+  <div class="field"><%= f.label :skill_id, "Skill" %><%= f.collection_select :skill_id, Skill.alphabetical, :id, :name, prompt: "Choose a skill" %></div>
+  <div class="field"><%= f.label :level, "Your level" %><%= f.select :level, Offer::LEVELS %></div>
+  <div class="field"><%= f.label :description, "What can you teach?" %><%= f.text_area :description, required: true %></div>
+  <div class="field"><%= f.label :availability %><%= f.text_field :availability, placeholder: "e.g. Sun & Tue after 2pm" %></div>
+  <% if offer.persisted? %><div class="field"><label><%= f.check_box :active %> Visible to others</label></div><% end %>
+  <%= f.submit class: "btn" %> <%= link_to "Cancel", offers_path, class: "btn btn-ghost" %>
+<% end %>
