@@ -1,0 +1,59 @@
+<% if current_user.admin? %>
+  <h1>Learning centre dashboard</h1>
+  <p class="sub">Match students who need help with peers who can teach.</p>
+  <div class="stats">
+    <div class="card stat"><b><%= @stats[:students] %></b><span>Students</span></div>
+    <div class="card stat"><b><%= @stats[:offers] %></b><span>Active skill offers</span></div>
+    <div class="card stat"><b><%= @stats[:open_requests] %></b><span>Requests waiting for a match</span></div>
+    <div class="card stat"><b><%= @stats[:completed_sessions] %></b><span>Completed sessions</span></div>
+  </div>
+  <h2>Requests waiting for a match</h2>
+  <% if @open_requests.any? %>
+    <table>
+      <tr><th>Student</th><th>Skill</th><th>Need</th><th>Tutors available</th><th></th></tr>
+      <% @open_requests.each do |r| %>
+        <tr>
+          <td><%= r.user.name %></td><td><%= r.skill.name %></td><td><%= truncate(r.description, length: 80) %></td>
+          <td><%= r.suggested_offers.count %></td>
+          <td><%= link_to "Find a tutor", new_match_path(help_request_id: r.id), class: "btn btn-small" %></td>
+        </tr>
+      <% end %>
+    </table>
+  <% else %><p class="card muted">No open requests. Every student is matched.</p><% end %>
+  <h2>Recent active matches</h2>
+  <%= render "matches/table", matches: @active_matches %>
+<% else %>
+  <div class="head-row">
+    <div><h1>Hi, <%= current_user.name %></h1><p class="sub">Here is your learning and teaching at a glance.</p></div>
+    <div class="actions"><%= link_to "Offer a skill", new_offer_path, class: "btn" %><%= link_to "Ask for help", new_help_request_path, class: "btn btn-ghost" %></div>
+  </div>
+  <% if @to_rate.any? %>
+    <div class="card" style="background:var(--warn)">
+      <strong>Rate your sessions:</strong>
+      <% @to_rate.each do |s| %> <%= link_to "#{s.match.skill.name} with #{s.match.tutor.name}", tutoring_session_path(s) %><% end %>
+    </div>
+  <% end %>
+  <h2>Upcoming sessions</h2>
+  <% if @upcoming.any? %>
+    <table>
+      <tr><th>When</th><th>Skill</th><th>Tutor</th><th>Learner</th><th>Where</th></tr>
+      <% @upcoming.each do |s| %>
+        <tr><td><%= link_to when_label(s.scheduled_at), tutoring_session_path(s) %></td><td><%= s.match.skill.name %></td><td><%= s.match.tutor.name %></td><td><%= s.match.learner.name %></td><td><%= s.location %></td></tr>
+      <% end %>
+    </table>
+  <% else %><p class="card muted">No upcoming sessions yet.</p><% end %>
+  <h2>Skills I can teach</h2>
+  <% if @offers.any? %>
+    <div class="grid"><% @offers.each do |o| %>
+      <div class="card"><strong><%= link_to o.skill.name, o %></strong> <span class="badge"><%= o.level %></span><% unless o.active %> <span class="badge badge-closed">Hidden</span><% end %><p class="muted"><%= truncate(o.description, length: 90) %></p></div>
+    <% end %></div>
+  <% else %><p class="card muted">You haven't offered a skill yet. <%= link_to "Offer one", new_offer_path %>.</p><% end %>
+  <h2>My help requests</h2>
+  <% if @requests.any? %>
+    <table><tr><th>Skill</th><th>Need</th><th>Status</th></tr>
+      <% @requests.each do |r| %><tr><td><%= link_to r.skill.name, r %></td><td><%= truncate(r.description, length: 80) %></td><td><%= status_badge r.status %></td></tr><% end %>
+    </table>
+  <% else %><p class="card muted">No requests yet.</p><% end %>
+  <h2>My matches</h2>
+  <%= render "matches/table", matches: @matches %>
+<% end %>
