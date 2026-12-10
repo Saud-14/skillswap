@@ -1,0 +1,9 @@
+<h1>Schedule a session</h1>
+<p class="sub"><%= @match.skill.name %> · <%= @match.tutor.name %> teaching <%= @match.learner.name %></p>
+<%= form_with model: [@match, @tutoring_session], class: "stack card" do |f| %>
+  <%= render "shared/errors", object: @tutoring_session %>
+  <div class="field"><%= f.label :scheduled_at, "Date and time" %><%= f.datetime_local_field :scheduled_at, required: true %></div>
+  <div class="field"><%= f.label :duration_minutes, "Length (minutes)" %><%= f.number_field :duration_minutes, min: 15, max: 240, step: 15 %></div>
+  <div class="field"><%= f.label :location %><%= f.text_field :location, required: true, placeholder: "e.g. Library room 2 or Teams" %></div>
+  <%= f.submit "Schedule", class: "btn" %> <%= link_to "Cancel", match_path(@match), class: "btn btn-ghost" %>
+<% end %>
