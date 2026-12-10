@@ -1,0 +1,10 @@
+<div class="head-row"><div><h1><%= current_user.admin? ? "All help requests" : "My help requests" %></h1>
+<p class="sub">Filter: <%= link_to "All", help_requests_path %> · <% HelpRequest::STATUSES.each do |s| %><%= link_to s.humanize, help_requests_path(status: s) %> <% end %></p></div>
+<% unless current_user.admin? %><%= link_to "Ask for help", new_help_request_path, class: "btn" %><% end %></div>
+<% if @help_requests.any? %>
+<table><tr><th>Student</th><th>Skill</th><th>Need</th><th>Status</th><th></th></tr>
+<% @help_requests.each do |r| %>
+  <tr><td><%= r.user.name %></td><td><%= r.skill.name %></td><td><%= truncate(r.description, length: 80) %></td><td><%= status_badge r.status %></td>
+  <td class="actions"><%= link_to "View", r %><% if current_user.admin? && r.status == "open" %><%= link_to "Find a tutor", new_match_path(help_request_id: r.id), class: "btn btn-small" %><% end %></td></tr>
+<% end %></table>
+<% else %><p class="card muted">No requests here.</p><% end %>
